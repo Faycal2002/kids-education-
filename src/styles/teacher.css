@@ -1,0 +1,86 @@
+/* Lumi, la maîtresse en dessin animé */
+.teacher { --gx: 0px; --gy: 0px; --tilt: 0deg; position: relative; z-index: 1; width: min(100%, 340px); margin: 0 auto; }
+.teacher-svg { display: block; width: 100%; overflow: visible; }
+
+/* Respiration, balancement du corps, tête vivante */
+.t-body { transform-box: view-box; transform-origin: 160px 400px; animation: t-breathe 4.2s ease-in-out infinite; }
+.t-head { transform-box: view-box; transform-origin: 160px 262px; transform: rotate(var(--tilt)); transition: transform .45s cubic-bezier(.3, 1.3, .5, 1); animation: t-head-idle 8s ease-in-out infinite; }
+.is-talking .t-head { animation: t-head-talk 2.2s ease-in-out infinite; }
+.is-excited .t-head { animation: t-hop .5s ease-out; }
+[data-mood="think"] .t-head { animation: none; transform: rotate(-7deg); }
+[data-mood="listen"] .t-head { animation: t-listen 3s ease-in-out infinite; }
+[data-mood="concerned"] .t-head { animation: none; transform: rotate(4deg); }
+[data-mood="celebrate"] .t-body { animation: t-bounce .6s ease-in-out 3, t-breathe 4.2s ease-in-out 1.8s infinite; }
+[data-gesture="nod"] .t-head { animation: t-nod .38s ease-in-out 2; }
+@keyframes t-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.006, 1.012) translateY(-1px); } }
+@keyframes t-head-idle { 0%, 100% { transform: rotate(var(--tilt)); } 25% { transform: rotate(calc(var(--tilt) - 2deg)) translateY(1px); } 60% { transform: rotate(calc(var(--tilt) + 2deg)); } }
+@keyframes t-head-talk { 0%, 100% { transform: rotate(var(--tilt)) translateY(0); } 50% { transform: rotate(calc(var(--tilt) + 1.5deg)) translateY(-2px); } }
+@keyframes t-listen { 0%, 100% { transform: rotate(6deg) translateX(-4px); } 50% { transform: rotate(8deg) translateX(-5px) translateY(1px); } }
+@keyframes t-hop { 40% { transform: rotate(var(--tilt)) translateY(-6px) scale(1.02); } }
+@keyframes t-bounce { 50% { transform: translateY(-10px) scale(1.01, .99); } }
+@keyframes t-nod { 50% { transform: translateY(6px) rotate(1deg); } }
+
+/* Cheveux qui suivent le mouvement */
+.t-hair-back { transform-box: view-box; transform-origin: 160px 120px; animation: t-sway 5s ease-in-out infinite; }
+.is-talking .t-hair-back { animation-duration: 2.2s; }
+@keyframes t-sway { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1.2deg); } }
+
+/* Yeux : clignements (JS), regard vers l'enfant, yeux rieurs */
+.t-eye { transform-box: fill-box; transform-origin: center 60%; transition: transform .07s ease-in; }
+.is-blinking .t-eye { transform: scaleY(.06); }
+.t-iris { transform: translate(var(--gx), var(--gy)); transition: transform .3s ease; }
+[data-mood="think"] .t-iris { transform: translate(-5px, -6px); }
+[data-mood="listen"] .t-iris { transform: translate(0, 1px) scale(1.06); }
+.t-eyes-happy { opacity: 0; }
+[data-mood="celebrate"] .t-eyes-open { opacity: 0; }
+[data-mood="celebrate"] .t-eyes-happy { opacity: 1; }
+.t-cheek { transition: opacity .3s; }
+[data-mood="celebrate"] .t-cheek { opacity: .6; }
+
+/* Sourcils selon l'humeur, et qui bougent quand elle parle */
+.t-brow-l, .t-brow-r { transform-box: fill-box; transform-origin: center; transition: transform .3s; }
+.is-talking .t-brows { animation: t-brows 1.8s ease-in-out infinite; }
+@keyframes t-brows { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-3px); } }
+[data-mood="celebrate"] .t-brow-l, [data-mood="celebrate"] .t-brow-r { transform: translateY(-6px); }
+[data-mood="think"] .t-brow-l { transform: translateY(-7px) rotate(-8deg); }
+[data-mood="concerned"] .t-brow-l { transform: rotate(12deg) translateY(-2px); }
+[data-mood="concerned"] .t-brow-r { transform: rotate(-12deg) translateY(-2px); }
+[data-mood="listen"] .t-brow-l, [data-mood="listen"] .t-brow-r { transform: translateY(-4px); }
+
+/* Bouche : une seule forme visible à la fois, transitions douces */
+.t-mouth .m { opacity: 0; transition: opacity .06s; }
+.t-mouth[data-shape="smile"] .m-smile, .t-mouth[data-shape="grin"] .m-grin, .t-mouth[data-shape="concern"] .m-concern,
+.t-mouth[data-shape="think"] .m-think, .t-mouth[data-shape="a"] .m-a, .t-mouth[data-shape="o"] .m-o,
+.t-mouth[data-shape="e"] .m-e, .t-mouth[data-shape="m"] .m-m { opacity: 1; }
+
+/* Bras et gestes */
+.t-arm-rot { transition: transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+.t-arm-left .t-arm-rot { transform: rotate(10deg); }
+.t-arm-right .t-arm-rot { transform: rotate(-10deg); }
+.is-talking .t-arm-left .t-arm-rot { animation: t-arm-talk 2.6s ease-in-out infinite; }
+@keyframes t-arm-talk { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(-22deg); } }
+.t-finger { opacity: 0; transition: opacity .2s; }
+[data-gesture="point"] .t-arm-right .t-arm-rot { transform: rotate(-118deg); }
+[data-gesture="point"] .t-finger { opacity: 1; }
+[data-gesture="wave"] .t-arm-right .t-arm-rot { animation: t-wave .5s ease-in-out 4; transform: rotate(-150deg); }
+[data-gesture="clap"] .t-arm-left .t-arm-rot { animation: t-clap-l .28s ease-in-out 5; transform: rotate(-40deg); }
+[data-gesture="clap"] .t-arm-right .t-arm-rot { animation: t-clap-r .28s ease-in-out 5; transform: rotate(40deg); }
+@keyframes t-wave { 0%, 100% { transform: rotate(-150deg); } 50% { transform: rotate(-118deg); } }
+@keyframes t-clap-l { 50% { transform: rotate(-54deg); } }
+@keyframes t-clap-r { 50% { transform: rotate(54deg); } }
+
+/* Ondes « je t'écoute » */
+.t-listen-waves { opacity: 0; transition: opacity .3s; }
+[data-mood="listen"] .t-listen-waves { opacity: 1; animation: t-waves 1s ease-in-out infinite; }
+@keyframes t-waves { 50% { opacity: .35; } }
+
+/* Étincelles de joie */
+.t-sparkles path { opacity: 0; transform-box: fill-box; transform-origin: center; }
+[data-mood="celebrate"] .t-sparkles path { animation: t-sparkle 1.2s ease-in-out infinite; }
+[data-mood="celebrate"] .t-sparkles path:nth-child(2) { animation-delay: .3s; }
+[data-mood="celebrate"] .t-sparkles path:nth-child(3) { animation-delay: .6s; }
+@keyframes t-sparkle { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0); } 50% { opacity: 1; transform: scale(1.1) rotate(30deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .t-body, .t-head, .t-hair-back, .t-brows, .t-arm-rot, .t-sparkles path { animation: none !important; }
+}

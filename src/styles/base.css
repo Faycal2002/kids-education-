@@ -1,0 +1,26 @@
+/* Éléments partagés : boutons, puces, utilitaires. */
+/* Carte « ta maîtresse » : choix de la leçon */
+.coach-lessons { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px 47px; }
+.coach-lesson { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px 7px 7px; border: 1px solid #eae6f5; border-radius: 10px; background: #fff; color: #5d5970; font-size: 10px; font-weight: 700; cursor: pointer; transition: border-color .2s, transform .2s; }
+.coach-lesson:hover { border-color: #b3a5ee; transform: translateY(-1px); }
+
+/* Boutons */
+.big-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 22px; border: 0; border-radius: 14px; background: #7763d2; color: #fff; font: 800 16px "Nunito", sans-serif; cursor: pointer; box-shadow: 0 5px 0 #5b48b8; transition: transform .15s, box-shadow .15s; }
+.big-button:hover { transform: translateY(-1px); }
+.big-button:active { transform: translateY(3px); box-shadow: 0 2px 0 #5b48b8; }
+.big-button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.ghost-button { padding: 11px 16px; border: 1px solid #e3dff0; border-radius: 12px; background: #fff; color: #5f5a73; font: 700 13px "DM Sans", sans-serif; cursor: pointer; }
+.ghost-button:hover { border-color: #b3a5ee; }
+.ghost-button:disabled { opacity: .45; cursor: not-allowed; }
+.danger-button { padding: 10px 14px; border: 1px solid #f1c6b6; border-radius: 12px; background: #fff7f3; color: #b4583a; font: 700 12px "DM Sans", sans-serif; cursor: pointer; }
+.chip-button { padding: 8px 13px; border: 1px solid #e8e4f3; border-radius: 99px; background: #fff; color: #5f5a73; font-size: 12px; font-weight: 700; cursor: pointer; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+
+.big-button.chalk { background: #ffd66b; color: #3b2f12; box-shadow: 0 5px 0 #c9a33f; }
+.ghost-button.on-dark { border-color: #ffffff40; background: transparent; color: #f4f1e8; }
+.dialog-close { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 10px; background: #f5f3fa; color: #777286; font-size: 20px; cursor: pointer; }
+.completion-stats { display: flex; gap: 10px; margin: 16px 0; }
+.completion-stat { flex: 1; padding: 13px; border-radius: 12px; background: #f7f5fc; text-align: center; }
+.completion-stat strong { display: block; font: 800 22px "Nunito", sans-serif; color: #705bc9; }
+.completion-stat span { display: block; margin-top: 3px; color: #8f8b9b; font-size: 12px; }

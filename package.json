@@ -1,0 +1,20 @@
+{
+  "name": "lumo",
+  "version": "1.0.0",
+  "description": "Lumo — une maîtresse virtuelle qui fait la leçon, écoute l'enfant et aide les parents à suivre ses progrès.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/copy-models.mjs",
+    "start": "vite --open",
+    "build": "vite build",
+    "serve": "npm run build && node server/index.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@vladmandic/face-api": "^1.7.15"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1"
+  }
+}

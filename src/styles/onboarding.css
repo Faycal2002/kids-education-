@@ -1,0 +1,25 @@
+/* Premier lancement : réglages du parent */
+.onboarding-dialog { width: min(720px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 0; border-radius: 24px; background: #fff; box-shadow: 0 24px 80px #29204440; }
+.onboarding-dialog::backdrop { background: #25213999; backdrop-filter: blur(4px); }
+.onboarding { padding: 28px 30px 24px; }
+.onb-hero { display: flex; gap: 18px; align-items: center; padding: 18px; border-radius: 20px; background: linear-gradient(120deg, #f1edff, #fff4ea); }
+.onb-teacher { display: grid; place-items: center; flex: 0 0 auto; width: 84px; height: 84px; border-radius: 24px; background: #fff; font-size: 50px; }
+.onb-hero h2 { margin: 4px 0 6px; font: 900 24px "Nunito", sans-serif; }
+.onb-hero p { margin: 0; color: #6f6a82; font-size: 14px; line-height: 1.55; }
+.onb-child { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin: 18px 0 6px; }
+.onb-child label { display: grid; gap: 6px; color: #4f4a63; font-size: 13px; font-weight: 700; }
+.onb-child input, .onb-child select { padding: 12px 14px; border: 1px solid #e3dff0; border-radius: 12px; font: 600 15px "DM Sans", sans-serif; }
+.onb-title { margin: 16px 0 10px; color: #2f2946; font: 800 16px "Nunito", sans-serif; }
+.onb-title span { color: #9a96a8; font: 500 12px "DM Sans", sans-serif; }
+.onb-perms { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.perm { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 2px solid #ece8f5; border-radius: 16px; cursor: pointer; transition: border-color .15s, background .15s; }
+.perm:has(input:checked) { border-color: #b3a5ee; background: #faf8ff; }
+.perm input { width: 18px; height: 18px; margin-top: 3px; accent-color: #7763d2; }
+.perm-icon { font-size: 22px; }
+.perm-text strong { display: block; color: #2f2946; font-size: 14px; }
+.perm-text small { display: block; margin-top: 3px; color: #8a859c; font-size: 12px; line-height: 1.45; }
+.onb-actions { display: flex; justify-content: flex-end; margin-top: 20px; }
+@media (max-width: 600px) {
+  .onb-perms, .onb-child { grid-template-columns: 1fr; }
+  .onb-hero { flex-direction: column; text-align: center; }
+}

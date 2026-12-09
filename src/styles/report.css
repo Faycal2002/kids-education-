@@ -1,0 +1,89 @@
+/* ================= Bilan parent ================= */
+.report-dialog { width: min(980px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 0; border-radius: 22px; background: #fbfaff; box-shadow: 0 24px 80px #29204440; }
+.report { max-height: calc(100vh - 24px); overflow: auto; padding: 26px 30px 22px; }
+.report-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+.report-head h2 { margin: 4px 0 0; font: 900 26px "Nunito", sans-serif; }
+.report-head-actions { display: flex; align-items: center; gap: 10px; }
+.session-select { padding: 9px 12px; border: 1px solid #e3dff0; border-radius: 11px; background: #fff; color: #3b3552; font: 600 13px "DM Sans", sans-serif; }
+.demo-pill { padding: 6px 10px; border-radius: 8px; background: #fff3de; color: #a8711b; font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+.report-hero { display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 18px; background: linear-gradient(120deg, #f1edff, #fff4ea); }
+.report-emoji-big { font-size: 44px; }
+.hero-meta { margin: 0 0 4px; color: #8a859c; font-size: 12px; }
+.hero-text { margin: 0; color: #2f2946; font: 800 18px/1.4 "Nunito", sans-serif; }
+.kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+.kpi { padding: 14px 16px; border: 1px solid #ece8f5; border-radius: 16px; background: #fff; }
+.kpi span, .kpi em { display: block; color: #8a859c; font-size: 11px; font-style: normal; }
+.kpi strong { display: block; margin: 4px 0 2px; color: #2f2946; font: 900 26px "Nunito", sans-serif; }
+.report-section { margin-top: 14px; padding: 18px 20px; border: 1px solid #ece8f5; border-radius: 18px; background: #fff; }
+.report-section h3 { margin: 0 0 12px; font: 800 16px "Nunito", sans-serif; }
+.report-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.report-cols .report-section { margin-top: 0; }
+.report-cols { margin-top: 14px; }
+.chart-wrap { position: relative; }
+.chart-wrap svg { display: block; width: 100%; height: auto; }
+.chart-wrap .grid { stroke: #efedf4; stroke-dasharray: 3 4; }
+.chart-wrap .axis { fill: #9a96a8; font: 500 11px "DM Sans", sans-serif; }
+.chart-wrap .area { fill: #7d68db1f; }
+.chart-wrap .line { fill: none; stroke: #7d68db; stroke-width: 2; stroke-linejoin: round; }
+.chart-wrap .mk-warn { fill: #e8875a; stroke: #fff; stroke-width: 2; }
+.chart-wrap .mk-board { fill: #4a9b79; stroke: #fff; stroke-width: 2; }
+.chart-wrap .cross { stroke: #b3a8e6; stroke-width: 1; }
+.chart-wrap .cross-dot { fill: #7d68db; stroke: #fff; stroke-width: 2; }
+.chart-wrap .hit { fill: transparent; cursor: crosshair; }
+.chart-wrap .bar { fill: #b9adf0; transition: fill .15s; }
+.chart-wrap .bar.selected, .chart-wrap .bar-g.hover .bar { fill: #7d68db; }
+.chart-wrap .bar-hit { fill: transparent; }
+.chart-wrap .bar-value { fill: #3b3552; font: 800 12px "Nunito", sans-serif; }
+.chart-tip { position: absolute; z-index: 2; min-width: 140px; max-width: 220px; padding: 8px 10px; border-radius: 10px; background: #2f2946; color: #fff; font-size: 12px; line-height: 1.4; pointer-events: none; }
+.chart-key { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; color: #77728a; font-size: 12px; }
+.chart-key span { display: flex; align-items: center; gap: 6px; }
+.key-line { width: 16px; height: 2px; background: #7d68db; }
+.key-warn { width: 10px; height: 10px; border-radius: 50%; background: #e8875a; }
+.key-board { width: 10px; height: 10px; border-radius: 2px; background: #4a9b79; }
+.chart-empty { margin: 0; padding: 14px; border-radius: 12px; background: #f8f7fc; color: #8a859c; font-size: 13px; }
+.concept-list, .note-list { margin: 0; padding: 0; list-style: none; }
+.concept-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f1eff6; }
+.concept-list li:last-child { border-bottom: 0; }
+.concept-list strong { display: block; color: #2f2946; font-size: 14px; }
+.concept-list span { color: #8a859c; font-size: 12px; }
+.pill { flex: 0 0 auto; padding: 5px 10px; border-radius: 99px; font-size: 12px; font-style: normal; font-weight: 800; }
+.pill-good { background: #e8f6ee; color: #3e8a62; }
+.pill-warn { background: #fff3de; color: #a8711b; }
+.pill-bad { background: #fdeae2; color: #b4583a; }
+.note-list li { padding: 7px 0; color: #4f4a63; font-size: 13.5px; line-height: 1.5; }
+.tips { background: #fffaf2; border-color: #f7e8cf; }
+.tips ul { margin: 0; padding-left: 20px; color: #4f4a63; font-size: 14px; line-height: 1.7; }
+.data-table { margin-top: 10px; color: #6f6a82; font-size: 13px; }
+.data-table summary { cursor: pointer; font-weight: 700; }
+.data-table table { width: 100%; margin-top: 8px; border-collapse: collapse; }
+.data-table th, .data-table td { padding: 6px 8px; border-bottom: 1px solid #f1eff6; text-align: left; }
+.settings-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f1eff6; color: #4f4a63; font-size: 13.5px; }
+.settings-row:last-child { border-bottom: 0; }
+.settings-row input, .settings-row select { flex: 1; min-width: 120px; padding: 9px 11px; border: 1px solid #e3dff0; border-radius: 10px; font: 600 13px "DM Sans", sans-serif; }
+#name-form label { font-weight: 700; }
+.report-empty { padding: 30px 20px; border-radius: 18px; background: #fff; text-align: center; }
+.report-empty h3 { margin: 6px 0; font: 900 22px "Nunito", sans-serif; }
+.report-empty p { max-width: 460px; margin: 0 auto 16px; color: #6f6a82; line-height: 1.6; }
+.report-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.report-disclaimer { margin: 16px 4px 0; color: #9a96a8; font-size: 12px; line-height: 1.5; }
+
+.chat-list { margin: 0; padding: 0; list-style: none; }
+.chat-list li { padding: 10px 0; border-bottom: 1px solid #f1eff6; }
+.chat-list li:last-child { border-bottom: 0; }
+.chat-q { margin: 0 0 4px; color: #2f2946; font: 700 14px "Nunito", sans-serif; }
+.chat-a { margin: 0; color: #77728a; font-size: 13px; line-height: 1.5; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid #f1eff6; cursor: pointer; }
+.toggle-row strong { display: block; color: #3b3552; font-size: 13.5px; }
+.toggle-row small { display: block; margin-top: 2px; color: #8a859c; font-size: 12px; }
+.toggle-row input { flex: 0 0 auto; width: 42px; height: 24px; margin: 0; border-radius: 99px; background: #e3dff0; appearance: none; cursor: pointer; transition: background .2s; position: relative; }
+.toggle-row input::after { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0002; content: ""; transition: transform .2s; }
+.toggle-row input:checked { background: #7763d2; }
+.toggle-row input:checked::after { transform: translateX(18px); }
+
+@media (max-width: 900px) {
+  .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .report-cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .report { padding: 18px 14px; }
+}
